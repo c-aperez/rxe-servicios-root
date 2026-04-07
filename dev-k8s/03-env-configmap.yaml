@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: env
+data:
+  # ─────────────────────────────────────────
+  # RAILS
+  # ─────────────────────────────────────────
+  SECRET_KEY_BASE: "6e55886bb7e539831ae1bd911ff19feb2dc3d858b50168edbfeb6f87348d756af37b4c2c4b270771491034f683a44dbdbb3ef418c15d4823e66562dfcd425827"
+  RAILS_ENV: "production"
+  RAILS_LOG_TO_STDOUT: "true"
+  RAILS_SERVE_STATIC_FILES: "true"
+  RAILS_MAX_THREADS: "5"
+  WEB_CONCURRENCY: "2"
+  
+  # ─────────────────────────────────────────
+  # BASE DE DATOS (producción)
+  # En producción usa DATABASE_URL o las variables individuales
+  # ─────────────────────────────────────────
+  DATABASE_USER_ADMIN: "postgres"
+  DATABASE_USER_PASSWORD: "WfsojJUdt6S1W08Ior9q"
+  DATABASE_USERNAME: "rxe_servicios_user"
+  DATABASE_PASSWORD: "i0M6kpkErqsGDSpNP8YLFxXyLUWSsr2dOBa"
+  DB_NAME: "rxe_servicios_dev"
+  DATABASE_HOST: "rxe-servicios.c9weco4a20xt.us-east-1.rds.amazonaws.com"
+  DATABASE_PORT: "5432"
+  DATABASE_SCHEMA: "rxe_servicios"
+  DATABASE_URL: "postgres://rails:rails@db:5432/rxe_servicios_production"
+  
+  # ─────────────────────────────────────────
+  # AUTENTICACIÓN JWT
+  # ─────────────────────────────────────────
+  HASH_JWT_SECRET_KEY: ""
+  
+  # ─────────────────────────────────────────
+  # AKISI (procesador de pagos)
+  # ─────────────────────────────────────────
+  SERVICE_WEB_PAY_BASE_URL: "https://trxdvpy.akisi.com:8443"
+  SERVICE_WEB_PAY_USERNAME: ""
+  SERVICE_WEB_PAY_PASSWORD: ""
+  SERVICE_WEB_PAY_CHANNEL: "13"
+  SERVICE_WEB_PAY_POS_ID: ""
+  SERVICE_WEB_PAY_TIMEOUT: "30"
+  SERVICE_WEB_PAY_SSL_VERIFY: "true"
+  
+  # ─────────────────────────────────────────
+  # VELAFY / GLOBAL TRANSFER
+  # ─────────────────────────────────────────
+  VELAFY_BASE_URL: ""
+  VELAFY_API_KEY: ""
+  VELAFY_API_SERCRET: "" 
+  
+  # ─────────────────────────────────────────
+  # REDIS (Action Cable en producción)
+  # ─────────────────────────────────────────
+  REDIS_URL: rediss://:02kV8TS9SzQ2XD2iuDpj59oEZI8RNOR6uyq@master.rxe-servicios.ytgoav.use1.cache.amazonaws.com:6379/0
+  

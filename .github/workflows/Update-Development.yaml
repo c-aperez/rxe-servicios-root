@@ -1,0 +1,25 @@
+name: Repository Dispatch Staging
+
+on:
+  repository_dispatch:
+    types: [Nueva-Imagen-rxe-servicios-Development]
+jobs:
+  update:
+    runs-on: runner-solvere
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Actualizacion de Imagen en Development ${{ github.event.client_payload.version }}
+        id: imgupd
+        uses: mikefarah/yq@master
+        with:
+          cmd: |
+            if [ -z "${{ github.event.client_payload.image }}" ]; then
+              echo "No se proporcionó la imagen en el evento Repository Dispatch."
+              exit 1
+            fi
+            yq eval '.spec.template.spec.containers[0].image = "${{ github.event.client_payload.image }}"' -i dev-k8s/04-deployment.yaml
+
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: Nueva version de Imagen de Development v-${{ github.event.client_payload.version }}, Autor ${{ github.event.client_payload.actor }} y commit ${{ github.event.client_payload.commit }}.

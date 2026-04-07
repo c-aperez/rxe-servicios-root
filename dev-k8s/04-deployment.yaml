@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rxe-servicios-dev
+spec:
+  revisionHistoryLimit: 1
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 2
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      service: rxe-servicios-dev
+  template:
+    metadata:
+      labels:
+        service: rxe-servicios-dev
+    spec:
+      containers:
+        - image: "devrapixchange/rxe-servicios:prod-v1"
+          args:
+            - ./bin/rails
+            - server -b 0.0.0.0
+          name: rxe-servicios-dev
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: env
+          ports:
+            - containerPort: 3000
+          resources:
+            requests:
+              memory: "200Mi"
+              cpu: "0.2"
+            limits:
+              memory: "2Gi"
+              cpu: "1"
+          tty: true
+          volumeMounts:
+            - mountPath: /etc/localtime
+              name: tz
+              subPath: Guatemala
+      restartPolicy: Always
+      volumes:
+        - name: tz
+          configMap:
+            name: tz
+      imagePullSecrets:
+        - name: "regcred"
